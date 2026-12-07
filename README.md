@@ -740,24 +740,6 @@ local function setJumpValue(humanoid, value)
     end
 end
 
-sections.EspSection1:Dropdown({
-    Name = "Mode Nhảy",
-    Multi = false,
-    Required = true,
-    Options = {"JumpPower", "JumpHeight"},
-    Default = 1,
-    Callback = function(Value)
-        currentMode = Value
-        if jumpEnabled and player.Character and player.Character:FindFirstChild("Humanoid") then
-            setJumpValue(player.Character.Humanoid, jumpValue)
-        end
-        Window:Notify({
-            Title = "Jump Mode",
-            Content = "Changed to " .. Value
-        })
-    end
-}, "JumpModeDropdown")
-
 sections.EspSection1:Toggle({
     Name = "Nhảy Cao",
     Default = true,
@@ -807,6 +789,25 @@ player.CharacterAdded:Connect(function(character)
         setJumpValue(humanoid, jumpValue)
     end
 end)
+
+sections.EspSection1:Dropdown({
+    Name = "Mode Nhảy",
+    Multi = false,
+    Required = true,
+    Options = {"JumpPower", "JumpHeight"},
+    Default = 1,
+    Callback = function(Value)
+        currentMode = Value
+        if jumpEnabled and player.Character and player.Character:FindFirstChild("Humanoid") then
+            setJumpValue(player.Character.Humanoid, jumpValue)
+        end
+        Window:Notify({
+            Title = "Jump Mode",
+            Content = "Changed to " .. Value
+        })
+    end
+}, "JumpModeDropdown")
+
 --------------------------------------------------------------------------------------------------------------
 sections.EspSection1:Paragraph({
 	Header = "Ấn Giữ Nút Nhảy Hoặc Bấm Liên Tục Nút Nhảy",
