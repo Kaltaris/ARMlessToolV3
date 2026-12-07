@@ -62,11 +62,6 @@ local tabs = {
 local sections = {
 	EspSection1 = tabs.Esp:Section({ Side = "Left" }),
 	Esp2Section1 = tabs.Esp:Section({ Side = "Right" }),
-	UniSection1 = tabs.Uni:Section({ Side = "Left" }),
-	Uni2Section1 = tabs.Uni:Section({ Side = "Right" }),
-	PlaSection1 = tabs.Pla:Section({ Side = "Left" }),
-	Pla2Section1 = tabs.Pla:Section({ Side = "Right" }),
-	ShaSection1 = tabs.Sha:Section({ Side = "Left" }),
   SettingsSection1 = tabs.Settings:Section({ Side = "Left" }),
   SettingsSection2 = tabs.Settings:Section({ Side = "Right" }),
 }
