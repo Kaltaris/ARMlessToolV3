@@ -63,7 +63,6 @@ local sections = {
 	EspSection1 = tabs.Esp:Section({ Side = "Left" }),
 	Esp2Section1 = tabs.Esp:Section({ Side = "Right" }),
   SettingsSection1 = tabs.Settings:Section({ Side = "Left" }),
-  SettingsSection2 = tabs.Settings:Section({ Side = "Right" }),
 }
 
 local Players = game:GetService("Players")
@@ -75,7 +74,8 @@ local Camera = workspace.CurrentCamera
 local LocalPlayer = Players.LocalPlayer
 local player = Players.LocalPlayer
 local VirtualUser = game:GetService("VirtualUser")
-------------------------------------------------------------------------------------------------------------
+
+-----------------------------------------------------------------------------------------------------------------------------------
 sections.Esp2Section1:Header({
 	Name = "ESP Tên Người Chơi"
 })
@@ -577,6 +577,7 @@ sections.Esp2Section1:Toggle({
         ESP.TeamCheck = value
     end
 })
+
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 sections.EspSection1:Header({
 	Name = "Speed Tool"
@@ -641,6 +642,7 @@ sections.EspSection1:Slider({
         speedValue = Value
     end
 }, "SpeedSlider")
+
 ------------------------------------------------------------------------------------------------------------------------------
 local jumpEnabled = true 
 local jumpValue = 50
@@ -672,7 +674,8 @@ local function setJumpValue(humanoid, value)
         humanoid.JumpHeight = value/2.5
     end
 end
---------
+
+----------------------------------------------------------------------------------------------------------------------------
 sections.EspSection1:Paragraph({
 	Header = "Jump Tool",
 	Body = "Kết Hợp Nhảy Cao Và Nhảy Liên Tục"
@@ -746,7 +749,7 @@ sections.EspSection1:Dropdown({
     end
 }, "JumpModeDropdown")
 
---------------------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------------------------------------------
 local infiniteJumpEnabled = true
 
 -- Basic anti-cheat bypass
@@ -785,8 +788,8 @@ sections.EspSection1:Toggle({
         })
     end
 }, "InfiniteJumpToggle")
------------------------------------------------------------------
-----------------------------------------------------------
+
+--------------------------------------------------------------------------------------------------------------------------------------------
 local noclipEnabled = false
 
 -- Basic anti-cheat bypass
@@ -866,6 +869,7 @@ player.CharacterAdded:Connect(function(character)
         end
     end
 end)
+
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 -- Handle character respawn
@@ -874,7 +878,8 @@ player.CharacterAdded:Connect(function()
         wait(0.5) -- Đợi character load
     end
 end)
--------------------------
+
+--------------------------------------------------------------------------------------
 local antiAFKEnabled = true
 
 -- Toggle UI với tên tiếng Việt
@@ -902,7 +907,8 @@ sections.EspSection1:Toggle({
         })
     end
 }, "AntiAFKToggle")
-----------------------------------------------------------------------------------------------------------------------------
+
+-------------------------------------------------------------------------------------------------------------------------------------------------
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local camera = workspace.CurrentCamera
@@ -954,6 +960,7 @@ RunService.RenderStepped:Connect(function()
         camera.FieldOfView = currentFOV
     end
 end)
+
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 local Players = game:GetService("Players")
 local UserSettings = UserSettings()
@@ -995,28 +1002,9 @@ sections.EspSection1:Toggle({
         })
     end
 }, "UnlockCamDistToggle")
------------------------------------------------------------------------------------------------------------------------------
-local lighting = game:GetService("Lighting")
 
-local Dropdown = sections.SettingsSection2:Dropdown({
-    Name = "Technology",
-    Multi = false,
-    Required = true,
-    Options = {
-        "Future",
-        "Compatibility", 
-        "Legacy",
-        "ShadowMap",
-        "Unified",
-        "Voxel"
-    },
-    Default = "Future",
-    Callback = function(Value)
-        lighting.Technology = Enum.Technology[Value]
-    end,
-}, "Technology")
--------------------------------------------------------------------------------------------------------------
--- Hàm lưu vị trí
+-----------------------------------------------------------------------------------------------------------------------------
+
 local function savePosition(position)
     local data = {
         X = position.X.Scale,
@@ -1163,6 +1151,7 @@ UserInputService.InputChanged:Connect(function(input)
         update(input)
     end
 end)
+
 ----------------------------------------------------------
 
 
