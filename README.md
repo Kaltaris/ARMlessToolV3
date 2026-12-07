@@ -578,74 +578,8 @@ sections.Esp2Section1:Toggle({
     end
 })
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------
-sections.SettingsSection2:Header({
-	Name = "Lighting"
-})
-
-local lighting = game:GetService("Lighting")
-local defaultBrightness = lighting.Brightness
-local defaultExposure = lighting.ExposureCompensation
-local defaultAmbient = lighting.Ambient
-
-sections.SettingsSection2:Slider({
-    Name = "Độ Sáng Chiếu Sáng",
-    Default = 0,
-    Minimum = 0,
-    Maximum = 100,
-    DisplayMethod = "Value",
-    Precision = 0,
-    Callback = function(Value)
-        if Value == 0 then
-            lighting.Brightness = defaultBrightness
-            lighting.ExposureCompensation = defaultExposure
-            lighting.Ambient = defaultAmbient
-        else
-            lighting.Brightness = Value/25
-            lighting.ExposureCompensation = Value/20
-            lighting.Ambient = Color3.fromRGB(255, 255, 255):Lerp(Color3.fromRGB(255, 255, 255), Value/100)
-        end
-        
-        Window:Notify({
-            Title = Window.Settings.Title
-        })
-    end
-}, "Slider")
-
-local lighting = game:GetService("Lighting")
-local defaultBrightness = lighting.Brightness
-local defaultClockTime = lighting.ClockTime
-local defaultFogEnd = lighting.FogEnd
-local defaultGlobalShadows = lighting.GlobalShadows
-local defaultOutdoorAmbient = lighting.OutdoorAmbient
-
-sections.SettingsSection2:Toggle({
-    Name = "Không Tối",
-    Default = false,
-    Callback = function(Value)
-        if Value then
-            -- Bật Full Bright
-            lighting.Brightness = 2
-            lighting.ClockTime = 6000000
-            lighting.FogEnd = 100000
-            lighting.GlobalShadows = false
-            lighting.OutdoorAmbient = Color3.fromRGB(128, 128, 128)
-        else
-            -- Tắt Full Bright, quay về giá trị mặc định
-            lighting.Brightness = defaultBrightness
-            lighting.ClockTime = defaultClockTime
-            lighting.FogEnd = defaultFogEnd
-            lighting.GlobalShadows = defaultGlobalShadows
-            lighting.OutdoorAmbient = defaultOutdoorAmbient
-        end
-        
-        Window:Notify({
-            Title = Window.Settings.Title
-        })
-    end
-}, "Toggle")
-------------------------------------------------------------------------------------------------------------------------------------------------------------------
 sections.EspSection1:Header({
-	Name = "Universal"
+	Name = "Speed Tool"
 })
 -- Phiên bản bypass anti-cheat cơ bản
 local speedEnabled = true
@@ -698,8 +632,8 @@ sections.EspSection1:Toggle({
 
 sections.EspSection1:Slider({
     Name = "Tốc Độ Speed",
-    Default = 50,
-    Minimum = 16,
+    Default = 300,
+    Minimum = 50,
     Maximum = 7000, -- Đã tăng maximum lên 7000
     DisplayMethod = "Value",
     Precision = 0,
