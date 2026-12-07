@@ -641,9 +641,38 @@ sections.EspSection1:Slider({
         speedValue = Value
     end
 }, "SpeedSlider")
+------------------------------------------------------------------------------------------------------------------------------
+local jumpEnabled = true 
+local jumpValue = 50
+local defaultJump = 50
+local currentMode = "JumpPower"
 
+-- Basic anti-cheat bypass
+local mt = getrawmetatable(game)
+setreadonly(mt, false)
+local old = mt.__namecall
+mt.__namecall = newcclosure(function(...)
+    local args = {...}
+    local method = getnamecallmethod()
+    if method == "FireServer" or method == "InvokeServer" then
+        if args[1] == "JumpPower" or args[1] == "JP" or args[1] == "JumpHeight" then
+            return
+        end
+    end
+    return old(...)
+end)
+setreadonly(mt, true)
 
-
+-- Function để set jump value dựa theo mode
+local function setJumpValue(humanoid, value)
+    if currentMode == "JumpPower" then
+        humanoid.JumpPower = value
+        humanoid.UseJumpPower = true
+    else
+        humanoid.JumpHeight = value/2.5
+    end
+end
+--------
 sections.EspSection1:Paragraph({
 	Header = "Jump Tool",
 	Body = "Kết Hợp Nhảy Cao Và Nhảy Liên Tục"
@@ -757,37 +786,7 @@ sections.EspSection1:Toggle({
     end
 }, "InfiniteJumpToggle")
 -----------------------------------------------------------------
-local jumpEnabled = true 
-local jumpValue = 50
-local defaultJump = 50
-local currentMode = "JumpPower"
-
--- Basic anti-cheat bypass
-local mt = getrawmetatable(game)
-setreadonly(mt, false)
-local old = mt.__namecall
-mt.__namecall = newcclosure(function(...)
-    local args = {...}
-    local method = getnamecallmethod()
-    if method == "FireServer" or method == "InvokeServer" then
-        if args[1] == "JumpPower" or args[1] == "JP" or args[1] == "JumpHeight" then
-            return
-        end
-    end
-    return old(...)
-end)
-setreadonly(mt, true)
-
--- Function để set jump value dựa theo mode
-local function setJumpValue(humanoid, value)
-    if currentMode == "JumpPower" then
-        humanoid.JumpPower = value
-        humanoid.UseJumpPower = true
-    else
-        humanoid.JumpHeight = value/2.5
-    end
-end
-------------------------------------------------------------------
+----------------------------------------------------------
 local noclipEnabled = false
 
 -- Basic anti-cheat bypass
