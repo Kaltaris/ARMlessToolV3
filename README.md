@@ -618,7 +618,7 @@ local defaultFogEnd = lighting.FogEnd
 local defaultGlobalShadows = lighting.GlobalShadows
 local defaultOutdoorAmbient = lighting.OutdoorAmbient
 
-sections.SettingsSection1:Toggle({
+sections.SettingsSection2:Toggle({
     Name = "Không Tối",
     Default = false,
     Callback = function(Value)
