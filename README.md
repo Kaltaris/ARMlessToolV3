@@ -708,37 +708,12 @@ sections.EspSection1:Slider({
     end
 }, "SpeedSlider")
 
--------------------------
-local jumpEnabled = true 
-local jumpValue = 50
-local defaultJump = 50
-local currentMode = "JumpPower"
 
--- Basic anti-cheat bypass
-local mt = getrawmetatable(game)
-setreadonly(mt, false)
-local old = mt.__namecall
-mt.__namecall = newcclosure(function(...)
-    local args = {...}
-    local method = getnamecallmethod()
-    if method == "FireServer" or method == "InvokeServer" then
-        if args[1] == "JumpPower" or args[1] == "JP" or args[1] == "JumpHeight" then
-            return
-        end
-    end
-    return old(...)
-end)
-setreadonly(mt, true)
 
--- Function để set jump value dựa theo mode
-local function setJumpValue(humanoid, value)
-    if currentMode == "JumpPower" then
-        humanoid.JumpPower = value
-        humanoid.UseJumpPower = true
-    else
-        humanoid.JumpHeight = value/2.5
-    end
-end
+sections.EspSection1:Paragraph({
+	Header = "Jump Tool",
+	Body = "Kết Hợp Nhảy Cao Và Nhảy Liên Tục"
+})
 
 sections.EspSection1:Toggle({
     Name = "Nhảy Cao",
@@ -809,11 +784,6 @@ sections.EspSection1:Dropdown({
 }, "JumpModeDropdown")
 
 --------------------------------------------------------------------------------------------------------------
-sections.EspSection1:Paragraph({
-	Header = "Ấn Giữ Nút Nhảy Hoặc Bấm Liên Tục Nút Nhảy",
-	Body = "Có Thể Dùng Kết Hợp Nhảy Cao"
-})
-
 local infiniteJumpEnabled = true
 
 -- Basic anti-cheat bypass
@@ -852,7 +822,38 @@ sections.EspSection1:Toggle({
         })
     end
 }, "InfiniteJumpToggle")
--------------------------------------
+-----------------------------------------------------------------
+local jumpEnabled = true 
+local jumpValue = 50
+local defaultJump = 50
+local currentMode = "JumpPower"
+
+-- Basic anti-cheat bypass
+local mt = getrawmetatable(game)
+setreadonly(mt, false)
+local old = mt.__namecall
+mt.__namecall = newcclosure(function(...)
+    local args = {...}
+    local method = getnamecallmethod()
+    if method == "FireServer" or method == "InvokeServer" then
+        if args[1] == "JumpPower" or args[1] == "JP" or args[1] == "JumpHeight" then
+            return
+        end
+    end
+    return old(...)
+end)
+setreadonly(mt, true)
+
+-- Function để set jump value dựa theo mode
+local function setJumpValue(humanoid, value)
+    if currentMode == "JumpPower" then
+        humanoid.JumpPower = value
+        humanoid.UseJumpPower = true
+    else
+        humanoid.JumpHeight = value/2.5
+    end
+end
+------------------------------------------------------------------
 local noclipEnabled = false
 
 -- Basic anti-cheat bypass
@@ -974,7 +975,7 @@ local RunService = game:GetService("RunService")
 local camera = workspace.CurrentCamera
 local defaultFOV = 70
 local fovEnabled = false
-local currentFOV = 70
+local currentFOV = 100
 
 -- FOV Toggle
 sections.Esp2Section1:Toggle({
@@ -1003,7 +1004,7 @@ sections.Esp2Section1:Slider({
     Name = "Điều Chỉnh Tầm",
     Default = 100,
     Minimum = 1,
-    Maximum = 150,
+    Maximum = 200,
     DisplayMethod = "Value",
     Precision = 0,
     Callback = function(Value)
@@ -1021,7 +1022,6 @@ RunService.RenderStepped:Connect(function()
     end
 end)
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
-
 local Players = game:GetService("Players")
 local UserSettings = UserSettings()
 local GameSettings = UserSettings.GameSettings
@@ -1083,36 +1083,6 @@ local Dropdown = sections.SettingsSection2:Dropdown({
     end,
 }, "Technology")
 -------------------------------------------------------------------------------------------------------------
-local lighting = game:GetService("Lighting")
-local isTimeEnabled = false
-
-sections.SettingsSection2:Toggle({
-    Name = "Real Time Flow",
-    Default = false,
-    Callback = function(value)
-        isTimeEnabled = value
-        if value then
-            -- Bật thời gian
-            spawn(function()
-                while isTimeEnabled do
-                    lighting.ClockTime = lighting.ClockTime + (1/60)  -- 1 phút game = 1 phút thực
-                    wait(1)
-                end
-            end)
-            Window:Notify({
-                Title = "Time Control",
-                Content = "Time is flowing"
-            })
-        else
-            -- Tắt thời gian
-            Window:Notify({
-                Title = "Time Control", 
-                Content = "Time is frozen"
-            })
-        end
-    end,
-}, "TimeControl")
-----------------------------------------------------------------------------------------------------------------------------------------------------------------
 -- Hàm lưu vị trí
 local function savePosition(position)
     local data = {
