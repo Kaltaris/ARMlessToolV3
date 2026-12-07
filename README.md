@@ -587,7 +587,7 @@ local defaultBrightness = lighting.Brightness
 local defaultExposure = lighting.ExposureCompensation
 local defaultAmbient = lighting.Ambient
 
-sections.ShaSection1:Slider({
+sections.SettingsSection2:Slider({
     Name = "Độ Sáng Chiếu Sáng",
     Default = 0,
     Minimum = 0,
@@ -1019,11 +1019,8 @@ RunService.RenderStepped:Connect(function()
         camera.FieldOfView = currentFOV
     end
 end)
-------------------------------------------------------------------------------------
-local Players = game:GetService("Players")
-local UserInputService = game:GetService("UserInputService")
-local clickTpEnabled = false
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 local Players = game:GetService("Players")
 local UserSettings = UserSettings()
 local GameSettings = UserSettings.GameSettings
@@ -1064,15 +1061,7 @@ sections.EspSection1:Toggle({
         })
     end
 }, "UnlockCamDistToggle")
---------------------------------------------------------------------------------------------------
-local ESP = {
-    Enabled = false,
-    espLabels = {},
-    trackedObjects = {},
-    Connections = {}
-}
---------------------------------------------------------------------------------------------------------------------------------------------------------
-
+-----------------------------------------------------------------------------------------------------------------------------
 local lighting = game:GetService("Lighting")
 
 local Dropdown = sections.SettingsSection2:Dropdown({
